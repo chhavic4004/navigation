@@ -30,14 +30,18 @@ and Firebase and supports four role-based experiences:
 | --- | --- |
 | `/` | Public landing page |
 | `/login` | Firebase email/password sign-in and patient registration |
+| `/setup` | Firebase sign-in/registration and MichiRaku demo preferences |
+| `/dashboard` | Firebase-authenticated MichiRaku demo dashboard |
 | `/patient` | Patient queue, appointment, prescription, and medical record dashboard |
 | `/doctor` | Doctor queue and consultation dashboard |
 | `/receptionist` | Reception desk queue and appointment check-in dashboard |
 | `/admin` | Admin analytics and staff account management |
 
-All dashboard pages are protected by `DashShell`. Users without a valid
-Firestore profile are redirected to `/login`; users opening the wrong
-role-specific dashboard are redirected to their own dashboard.
+The role-specific Qurely dashboards are protected by `DashShell`. Users
+without a valid Firestore profile are redirected to `/login`; users opening
+the wrong role-specific dashboard are redirected to their own dashboard. The
+MichiRaku `/dashboard` requires a Firebase-authenticated account and redirects
+unauthenticated visitors to `/setup`.
 
 ## Project structure
 
